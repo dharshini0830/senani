@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="description" content="Senani - Fully Offline Real-Time AI Satellite Image Analysis Platform (SIH 2026 - PS 26227).">
+  <title>Senani - Offline AI Satellite Analysis (SIH 2026)</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Leaflet CSS for Maps -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+
+  <!-- Application Shell / Desktop Simulator Container -->
+  <div id="app-wrapper" class="mobile-frame-active">
+    
+    <!-- Top Simulator Control Header (Visible on Desktop) -->
+    <header class="sim-bar">
+      <div class="sim-title">
+        <i class="fa-solid fa-satellite-dish pulse-icon"></i>
+        <span>SENANI <strong>SIH 2026 (PS 26227)</strong></span>
+      </div>
+      <div class="sim-controls">
+        <button id="toggle-frame-btn" title="Toggle Mobile Frame Mode">
+          <i class="fa-solid fa-mobile-screen-button"></i> Mobile Frame
+        </button>
+        <button id="pwa-install-btn" class="btn-highlight" title="Install Application for Offline Use">
+          <i class="fa-solid fa-download"></i> Install App
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Mobile Application Viewport -->
+    <div id="mobile-viewport">
+      
+      <!-- Top App Header -->
+      <header class="app-header">
+        <div class="header-brand">
+          <div class="brand-logo">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div class="brand-text">
+            <h1>SENANI</h1>
+            <span class="sub-text">Space Tech • Offline AI</span>
+          </div>
+        </div>
+        
+        <div class="header-status">
+          <div class="status-badge online-indicator" title="Fully Offline AI Engine Active">
+            <span class="status-dot"></span>
+            <span class="status-text">100% OFFLINE</span>
+          </div>
+          <div class="llm-badge" title="Local LLM Engine loaded in device RAM">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Local AI Ready</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Screen Content Container -->
+      <main id="screen-container">
+
+        <!-- ========================================== -->
+        <!-- SCREEN 1: DASHBOARD                        -->
+        <!-- ========================================== -->
+        <section id="screen-dashboard" class="screen-view active">
+          
+          <div class="welcome-card">
+            <div class="welcome-text">
+              <h2>Welcome, Analyst</h2>
+              <p>Offline Semantic Retrieval & Multi-Temporal Change Intelligence (SIH 26227).</p>
+            </div>
+            <div class="quick-action-pill" id="dashboard-scan-btn">
+              <i class="fa-solid fa-radar"></i> Live Scan
+            </div>
+          </div>
+
+          <!-- National Operations Context Selector (PPT Slide 5) -->
+          <div class="national-ops-bar">
+            <div class="ops-bar-label"><i class="fa-solid fa-flag text-warning"></i> National Operations Context:</div>
+            <div class="ops-pills-row">
+              <button class="ops-pill active" data-op="all">🛡️ All Missions</button>
+              <button class="ops-pill" data-op="sindoor">🇮🇳 Op Sindoor (Border)</button>
+              <button class="ops-pill" data-op="ndma">🌊 NDMA Flood Response</button>
+              <button class="ops-pill" data-op="sindhu">🚀 Op Sindhu/Ganga/Kaveri</button>
+            </div>
+          </div>
+
+          <!-- Key Metrics Grid -->
+          <div class="metrics-grid mt-2">
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">Data Indexed</span>
+                <i class="fa-solid fa-database metric-icon"></i>
+              </div>
+              <div class="metric-value" id="stat-data-indexed">12,843</div>
+              <div class="metric-sub">Sentinel-2 & SAR Tiles</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">Events Detected</span>
+                <i class="fa-solid fa-clone metric-icon"></i>
+              </div>
+              <div class="metric-value text-accent" id="stat-events-count">156</div>
+              <div class="metric-sub">This Month</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">Alerts</span>
+                <i class="fa-solid fa-shield-halved metric-icon text-warning"></i>
+              </div>
+              <div class="metric-value text-warning">23</div>
+              <div class="metric-sub">High Priority</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">Storage Used</span>
+                <i class="fa-solid fa-hard-drive metric-icon"></i>
+              </div>
+              <div class="metric-value">82%</div>
+              <div class="metric-sub">Local SSD Archive</div>
+            </div>
+          </div>
+
+          <!-- Core Values Pipeline Bar (PPT Slide 2 & 3) -->
+          <div class="section-box core-values-box">
+            <div class="section-header">
+              <h3><i class="fa-solid fa-diagram-project text-accent"></i> SENANI Core Values Pipeline</h3>
+              <span class="badge-tag">End-to-End AI</span>
+            </div>
+            <div class="pipeline-steps-grid">
+              <div class="pipe-step">
+                <div class="pipe-num">1</div>
+                <div class="pipe-txt"><strong>Retrieve</strong><br>Semantic Search</div>
+              </div>
+              <div class="pipe-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+              <div class="pipe-step">
+                <div class="pipe-num">2</div>
+                <div class="pipe-txt"><strong>Analyse</strong><br>Multi-Temporal</div>
+              </div>
+              <div class="pipe-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+              <div class="pipe-step">
+                <div class="pipe-num">3</div>
+                <div class="pipe-txt"><strong>Validate</strong><br>False-Alarm Filter</div>
+              </div>
+              <div class="pipe-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+              <div class="pipe-step">
+                <div class="pipe-num">4</div>
+                <div class="pipe-txt"><strong>Prioritize</strong><br>Evidence Scoring</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Grid: Detections & Hotspots Map -->
+          <div class="dashboard-content-split mt-3">
+            
+            <!-- Recent Detections Section -->
+            <div class="section-box recent-detections-box">
+              <div class="section-header">
+                <h3>Recent Detections</h3>
+                <a href="#" class="view-all-link" id="view-all-detections">View All</a>
+              </div>
+              
+              <div class="detection-list" id="recent-detections-container">
+                <!-- Dynamically populated via JS -->
+              </div>
+            </div>
+
+            <!-- Hotspots Army Regions Map Section -->
+            <div class="section-box hotspots-box">
+              <div class="section-header">
+                <h3>Hotspots (Important Army & Ops Regions)</h3>
+                <span class="badge-tag"><i class="fa-solid fa-location-crosshairs"></i> Border Watch</span>
+              </div>
+              
+              <div class="map-container-wrapper">
+                <div id="hotspot-map" class="interactive-map"></div>
+                <div class="map-legend-overlay">
+                  <span class="legend-dot red"></span> Hotspots indicate key military & evacuation sectors monitored for changes
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- SCREEN 2: SEMANTIC SEARCH & SCANNER       -->
+        <!-- ========================================== -->
+        <section id="screen-search" class="screen-view">
+          
+          <div class="search-header-box">
+            <!-- Search Mode Tabs (Multi-modal from PPT Slide 3) -->
+            <div class="segmented-control">
+              <button class="segment-btn active" id="tab-search-text">
+                <i class="fa-solid fa-font"></i> Natural Language
+              </button>
+              <button class="segment-btn" id="tab-search-image">
+                <i class="fa-solid fa-radar"></i> Live Image Scanner
+              </button>
+              <button class="segment-btn" id="tab-search-video">
+                <i class="fa-solid fa-film"></i> Video Chunking
+              </button>
+            </div>
+
+            <!-- Text Search Input Group -->
+            <div id="search-input-text-group" class="search-input-wrapper">
+              <div class="input-with-icon">
+                <i class="fa-solid fa-magnifying-glass search-field-icon"></i>
+                <input type="text" id="semantic-search-input" placeholder="Search places, changes, objects... (e.g., construction near border, flood extent)..." value="new construction near border">
+                <button class="btn-clear" id="clear-search-btn"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+              <div class="search-actions-bar">
+                <button class="btn-primary" id="execute-search-btn">
+                  <i class="fa-solid fa-magnifying-glass"></i> Search
+                </button>
+                <button class="btn-secondary" id="toggle-filters-btn">
+                  <i class="fa-solid fa-filter"></i> Filters
+                </button>
+              </div>
+            </div>
+
+            <!-- Image-to-Image Real-Time Scanner Area -->
+            <div id="search-input-image-group" class="search-image-wrapper hidden">
+              <div class="image-scanner-box">
+                <div class="scanner-preview-container" id="scanner-preview-container">
+                  <img id="scanned-image-preview" src="assets/leh_2024.jpg" alt="Uploaded Satellite Image">
+                  <canvas id="scanner-canvas-overlay"></canvas>
+                  <div class="radar-sweep-line hidden" id="radar-sweep-line"></div>
+                </div>
+
+                <div class="scanner-controls-bar">
+                  <input type="file" id="image-search-file" accept="image/*" class="hidden-file-input">
+                  <button class="btn-primary" id="trigger-file-select-btn">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload Custom Image
+                  </button>
+                  <button class="btn-secondary" id="run-image-scan-btn">
+                    <i class="fa-solid fa-atom"></i> Scan Image Features
+                  </button>
+                </div>
+
+                <!-- Sample Preset Images Gallery -->
+                <div class="sample-preset-gallery">
+                  <span class="preset-label">Or Pick Preset Satellite Snippet:</span>
+                  <div class="preset-thumbs">
+                    <img src="assets/leh_2023.jpg" class="preset-thumb active" onclick="loadPresetImage('assets/leh_2023.jpg', 'Leh Mountain Ground')" title="Leh Mountain">
+                    <img src="assets/leh_2024.jpg" class="preset-thumb" onclick="loadPresetImage('assets/leh_2024.jpg', 'Leh New Construction Camp')" title="Leh Camp">
+                    <img src="assets/tawang_2023.jpg" class="preset-thumb" onclick="loadPresetImage('assets/tawang_2023.jpg', 'Tawang Dense Forest')" title="Tawang Forest">
+                    <img src="assets/tawang_2024.jpg" class="preset-thumb" onclick="loadPresetImage('assets/tawang_2024.jpg', 'Tawang Deforestation Clearing')" title="Tawang Clearing">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Video Chunking Input Group (PPT Slide 3) -->
+            <div id="search-input-video-group" class="search-video-wrapper hidden">
+              <div class="image-scanner-box">
+                <i class="fa-solid fa-film text-accent" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                <p><strong>Video Clip Intelligent Frame Chunking</strong></p>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">Splits video surveillance clips into frame chunks and extracts RemoteCLIP embeddings offline.</span>
+                <button class="btn-outline mt-2" id="trigger-video-chunk-btn"><i class="fa-solid fa-play"></i> Process Video Surveillance Clip</button>
+              </div>
+            </div>
+
+            <!-- Vector Database Metadata Badge (PPT Slide 3) -->
+            <div class="vectordb-meta-bar mt-2">
+              <i class="fa-solid fa-microchip text-accent"></i>
+              <span>Vector Engine: <strong>Chroma / Milvus (HNSW SIM-Standard)</strong></span>
+            </div>
+
+            <!-- Expandable Search Filters Panel -->
+            <div class="filters-panel hidden" id="filters-panel">
+              <div class="filter-row">
+                <div class="filter-group">
+                  <label>Area / Sector</label>
+                  <select id="filter-area">
+                    <option value="All India">All India</option>
+                    <option value="Leh, Ladakh">Leh, Ladakh</option>
+                    <option value="Tawang, Arunachal Pradesh">Tawang, Arunachal Pradesh</option>
+                    <option value="Chennai, Tamil Nadu">Chennai, Tamil Nadu</option>
+                    <option value="Eastern Ladakh">Eastern Ladakh</option>
+                    <option value="Jammu, J&K">Jammu, J&K</option>
+                  </select>
+                </div>
+
+                <div class="filter-group">
+                  <label>Date Range</label>
+                  <div class="date-inputs">
+                    <input type="date" id="filter-date-from" value="2022-01-01">
+                    <span>to</span>
+                    <input type="date" id="filter-date-to" value="2025-12-31">
+                  </div>
+                </div>
+
+                <div class="filter-group">
+                  <label>Dataset Source</label>
+                  <select id="filter-dataset">
+                    <option value="Sentinel-2">Sentinel-2 Multispectral</option>
+                    <option value="SAR">SAR (Synthetic Aperture Radar)</option>
+                    <option value="High-Res Optical">High-Res Optical</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Search Results Layout: List + Map + Evidence Drawer -->
+          <div class="search-results-layout">
+            
+            <!-- Left Side: Results List -->
+            <div class="results-list-column">
+              <div class="results-meta-header">
+                <h3>Results (<span id="results-count">5</span>)</h3>
+                <div class="sort-selector">
+                  <label>Sort by:</label>
+                  <select id="results-sort">
+                    <option value="relevance">Relevance</option>
+                    <option value="date-desc">Newest First</option>
+                    <option value="confidence">Highest Confidence</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="results-cards-container" id="results-cards-container">
+                <!-- Dynamically populated search result cards -->
+              </div>
+            </div>
+
+            <!-- Right Side: Interactive Search Map & Evidence Inspector -->
+            <div class="results-detail-column">
+              <div class="search-map-wrapper">
+                <div id="search-results-map" class="interactive-map"></div>
+              </div>
+
+              <!-- Match Evidence Breakdown Card -->
+              <div class="card evidence-breakdown-card" id="evidence-breakdown-card">
+                <div class="card-header">
+                  <h4><i class="fa-solid fa-brain text-accent"></i> Real-Time AI Evidence</h4>
+                  <span class="score-badge main-score" id="evidence-overall-score">0.89</span>
+                </div>
+
+                <div class="scanner-live-badge" id="scanner-live-badge">
+                  <i class="fa-solid fa-microchip"></i> <span id="scanner-detected-type">Feature Detected: Built-up Structures</span>
+                </div>
+                
+                <div class="evidence-bars mt-2">
+                  <div class="evidence-item">
+                    <div class="evidence-label">
+                      <span>Semantic Similarity</span>
+                      <strong id="ev-semantic">0.91</strong>
+                    </div>
+                    <div class="progress-bar-bg"><div class="progress-fill" id="ev-semantic-bar" style="width: 91%"></div></div>
+                  </div>
+
+                  <div class="evidence-item">
+                    <div class="evidence-label">
+                      <span>Visual Feature Match</span>
+                      <strong id="ev-visual">0.88</strong>
+                    </div>
+                    <div class="progress-bar-bg"><div class="progress-fill" id="ev-visual-bar" style="width: 88%"></div></div>
+                  </div>
+
+                  <div class="evidence-item">
+                    <div class="evidence-label">
+                      <span>Metadata Match</span>
+                      <strong id="ev-metadata">0.90</strong>
+                    </div>
+                    <div class="progress-bar-bg"><div class="progress-fill" id="ev-metadata-bar" style="width: 90%"></div></div>
+                  </div>
+
+                  <div class="evidence-item">
+                    <div class="evidence-label">
+                      <span>Temporal Relevance</span>
+                      <strong id="ev-temporal">0.87</strong>
+                    </div>
+                    <div class="progress-bar-bg"><div class="progress-fill" id="ev-temporal-bar" style="width: 87%"></div></div>
+                  </div>
+                </div>
+
+                <div class="card-actions-row">
+                  <button class="btn-primary flex-1" id="btn-view-details-action">
+                    <i class="fa-solid fa-chart-line"></i> View Analysis Details
+                  </button>
+                  <button class="btn-outline" id="btn-add-compare-action">
+                    <i class="fa-solid fa-code-compare"></i> Add to Compare
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- SCREEN 3: MULTI-TEMPORAL CHANGE ANALYSIS   -->
+        <!-- ========================================== -->
+        <section id="screen-analysis" class="screen-view">
+          
+          <!-- Analysis Location Header -->
+          <div class="analysis-target-bar">
+            <button class="btn-back-icon" id="analysis-back-btn" title="Back to Search">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+
+            <div class="target-info">
+              <h2 id="analysis-title">Analysis – New Construction</h2>
+              <div class="target-sub">
+                <span id="analysis-location"><i class="fa-solid fa-location-dot"></i> Leh District, Ladakh</span>
+                <span class="mono" id="analysis-coords">34.1526° N, 77.5770° E</span>
+              </div>
+            </div>
+
+            <div class="target-meta-stats">
+              <div class="meta-stat">
+                <span class="meta-lbl">Affected Area</span>
+                <strong class="mono text-accent" id="analysis-affected-area">120 ha</strong>
+              </div>
+              <div class="meta-stat">
+                <span class="meta-lbl">First Seen</span>
+                <strong class="mono" id="analysis-first-seen">2023-06-12</strong>
+              </div>
+              <div class="meta-stat">
+                <span class="meta-lbl">Last Seen</span>
+                <strong class="mono" id="analysis-last-seen">2024-04-18</strong>
+              </div>
+              <div class="meta-stat">
+                <span class="meta-lbl">Confidence</span>
+                <span class="confidence-badge-pill high" id="analysis-confidence">0.92 (High)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- USPs Banner (PPT Slide 2) -->
+          <div class="usps-banner-bar">
+            <span class="usp-badge"><i class="fa-solid fa-star text-warning"></i> <strong>USP: Earliest Reliable Change:</strong> <span id="usp-earliest-date">21 Jan 2024 (Confirmed)</span></span>
+            <span class="usp-badge"><i class="fa-solid fa-shield-check text-accent"></i> <strong>Evidence Gating:</strong> Passed (4 Epochs)</span>
+          </div>
+
+          <!-- Secondary Tab Navigation for Analysis -->
+          <div class="analysis-tabs mt-2">
+            <button class="an-tab active" data-tab="timeline">
+              <i class="fa-solid fa-clock-rotate-left"></i> Timeline & Bands
+            </button>
+            <button class="an-tab" data-tab="changemap">
+              <i class="fa-solid fa-map"></i> Change Map
+            </button>
+            <button class="an-tab" data-tab="why-detected">
+              <i class="fa-solid fa-circle-question"></i> Why SENANI Detected
+            </button>
+            <button class="an-tab" data-tab="customscan">
+              <i class="fa-solid fa-sliders"></i> Custom Image Detector
+            </button>
+            <button class="an-tab" data-tab="evidence">
+              <i class="fa-solid fa-microscope"></i> Validation
+            </button>
+            <button class="an-tab" data-tab="explanation">
+              <i class="fa-solid fa-robot"></i> AI Explanation
+            </button>
+          </div>
+
+          <!-- Tab Content 1: Multi-Temporal Timeline & Band Inspector (PPT Slide 6) -->
+          <div id="an-tab-content-timeline" class="analysis-tab-body active">
+            
+            <div class="timeline-header-controls">
+              <h4><i class="fa-solid fa-timeline text-accent"></i> Multi-temporal Timeline (Historical Sequence)</h4>
+              <span>Tap timeline cards to inspect before/after captures</span>
+            </div>
+
+            <!-- Historical Scrubber Carousel -->
+            <div class="timeline-carousel-wrapper">
+              <div class="timeline-track" id="timeline-track">
+                <!-- Timeline items rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- Band Analysis Selector (PPT Slide 6 Prototype) -->
+            <div class="band-inspector-bar">
+              <span class="band-lbl"><i class="fa-solid fa-layer-group text-accent"></i> Band Inspector Mode:</span>
+              <div class="band-pills">
+                <button class="band-btn active" data-band="rgb">RGB Optical</button>
+                <button class="band-btn" data-band="ndvi">NDVI (Vegetation Index)</button>
+                <button class="band-btn" data-band="nir">NIR False Color</button>
+                <button class="band-btn" data-band="mask">Change Mask</button>
+              </div>
+            </div>
+
+            <!-- Comparison Viewer Section -->
+            <div class="comparison-dual-viewer mt-2">
+              <div class="viewer-box">
+                <div class="viewer-tag" id="before-tag-label">BEFORE – 2022-04-15</div>
+                <img id="img-before-view" src="assets/leh_2023.jpg" alt="Satellite Before Scene">
+                <div class="band-overlay-effect" id="before-band-overlay"></div>
+              </div>
+
+              <div class="comparison-divider">
+                <i class="fa-solid fa-right-left"></i>
+              </div>
+
+              <div class="viewer-box">
+                <div class="viewer-tag after" id="after-tag-label">AFTER – 2024-04-18</div>
+                <img id="img-after-view" src="assets/leh_2024.jpg" alt="Satellite After Scene">
+                <div class="band-overlay-effect" id="after-band-overlay"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Content 2: Change Map Heatmap -->
+          <div id="an-tab-content-changemap" class="analysis-tab-body">
+            <div class="change-map-section">
+              <div class="change-map-header">
+                <h4>Change Map Overlay (<span id="changemap-years">2022 → 2024</span>)</h4>
+                <div class="opacity-slider-group">
+                  <label>Heatmap Opacity:</label>
+                  <input type="range" id="heatmap-opacity" min="0" max="100" value="70">
+                </div>
+              </div>
+
+              <div class="change-map-viewport">
+                <div id="change-map-container" class="interactive-map"></div>
+              </div>
+
+              <!-- Color Legend -->
+              <div class="map-color-legend">
+                <div class="legend-item"><span class="legend-box red"></span> New Construction</div>
+                <div class="legend-item"><span class="legend-box dark"></span> No Change</div>
+                <div class="legend-item"><span class="legend-box yellow"></span> Vegetation Loss</div>
+                <div class="legend-item"><span class="legend-box blue"></span> Water Body</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Content 3: "Why SENANI Detected This" (PPT Slide 6 Prototype) -->
+          <div id="an-tab-content-why-detected" class="analysis-tab-body">
+            <div class="section-box">
+              <div class="section-header">
+                <h4><i class="fa-solid fa-shield-circle-check text-accent"></i> Why SENANI Detected This Change</h4>
+                <span class="badge-tag badge-passed">Explainable AI</span>
+              </div>
+              <p class="section-desc">Signal-to-noise ratio verification & sensor consistency metrics behind this detection.</p>
+
+              <div class="why-detected-grid mt-2">
+                <div class="why-card">
+                  <div class="why-icon"><i class="fa-solid fa-chart-line text-accent"></i></div>
+                  <div class="why-info">
+                    <h5>Signal-to-Noise Ratio (SNR)</h5>
+                    <p>High contrast spectral variance confirmed across multi-temporal epochs.</p>
+                    <strong class="mono text-accent">SNR: 14.8 dB (High)</strong>
+                  </div>
+                </div>
+
+                <div class="why-card">
+                  <div class="why-icon"><i class="fa-solid fa-arrows-to-dot text-accent"></i></div>
+                  <div class="why-info">
+                    <h5>Spatial Coregistration Alignment</h5>
+                    <p>Sub-pixel GDAL transformation verified alignment accuracy.</p>
+                    <strong class="mono text-accent">Alignment Error: &lt; 0.12 px</strong>
+                  </div>
+                </div>
+
+                <div class="why-card">
+                  <div class="why-icon"><i class="fa-solid fa-sun-plant-wilt text-accent"></i></div>
+                  <div class="why-info">
+                    <h5>Seasonal & Atmospheric Masking</h5>
+                    <p>NDVI & cloud thresholding eliminated atmospheric false alarms.</p>
+                    <strong class="mono text-accent">False Alarm Filter: Passed</strong>
+                  </div>
+                </div>
+
+                <div class="why-card">
+                  <div class="why-icon"><i class="fa-solid fa-satellite text-accent"></i></div>
+                  <div class="why-info">
+                    <h5>Multi-Sensor Consistency</h5>
+                    <p>Sentinel-2 Optical & SAR radar cross-validated structural change.</p>
+                    <strong class="mono text-accent">Consistency: 96% Match</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Content 4: Custom Image Pair Real-Time Change Detector -->
+          <div id="an-tab-content-customscan" class="analysis-tab-body">
+            <div class="section-box">
+              <div class="section-header">
+                <h4><i class="fa-solid fa-wand-magic-sparkles text-accent"></i> Real-Time Custom 2-Image Change Detector</h4>
+                <span class="badge-tag badge-passed">HTML5 Canvas Pixel Engine</span>
+              </div>
+              <p class="section-desc">Upload ANY Before & After images to compute live pixel-level structural change maps offline!</p>
+
+              <div class="custom-pair-uploader">
+                <div class="pair-input-box">
+                  <label>1. Upload BEFORE Image:</label>
+                  <input type="file" id="custom-before-file" accept="image/*">
+                </div>
+
+                <div class="pair-input-box">
+                  <label>2. Upload AFTER Image:</label>
+                  <input type="file" id="custom-after-file" accept="image/*">
+                </div>
+              </div>
+
+              <button class="btn-primary mt-2 flex-1" id="btn-run-custom-change-detection">
+                <i class="fa-solid fa-play"></i> Run Pixel-by-Pixel Change Detection
+              </button>
+
+              <!-- Live Canvas Heatmap Output -->
+              <div class="custom-canvas-result mt-3 hidden" id="custom-canvas-result-box">
+                <h5>Generated Change Heatmap (Red = Structural Difference):</h5>
+                <div class="canvas-wrapper-box">
+                  <canvas id="custom-diff-canvas"></canvas>
+                </div>
+                <div class="custom-scan-meta mt-2" id="custom-scan-meta-text">
+                  <!-- Analyzed metrics output dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Content 5: Evidence & False Alarm Check -->
+          <div id="an-tab-content-evidence" class="analysis-tab-body">
+            <div class="false-alarm-box">
+              <div class="section-header">
+                <h4><i class="fa-solid fa-shield-cat text-accent"></i> Validation / False-Alarm Check</h4>
+                <span class="badge-tag badge-passed"><i class="fa-solid fa-circle-check"></i> Overall Validation: Passed</span>
+              </div>
+
+              <div class="suppression-matrix">
+                <div class="matrix-card">
+                  <div class="matrix-icon"><i class="fa-solid fa-cloud"></i></div>
+                  <div class="matrix-info">
+                    <h5>Cloud Interference</h5>
+                    <p>Automated Sentinel-2 SCL Cloud Masking applied.</p>
+                  </div>
+                  <div class="matrix-status status-low">Low</div>
+                </div>
+
+                <div class="matrix-card">
+                  <div class="matrix-icon"><i class="fa-solid fa-sun-plant-wilt"></i></div>
+                  <div class="matrix-info">
+                    <h5>Seasonal Variation</h5>
+                    <p>NDVI vegetation index baseline adjusted.</p>
+                  </div>
+                  <div class="matrix-status status-low">Low</div>
+                </div>
+
+                <div class="matrix-card">
+                  <div class="matrix-icon"><i class="fa-solid fa-arrows-to-eye"></i></div>
+                  <div class="matrix-info">
+                    <h5>Image Misalignment</h5>
+                    <p>Sub-pixel GDAL coregistration alignment checked.</p>
+                  </div>
+                  <div class="matrix-status status-low">Low</div>
+                </div>
+
+                <div class="matrix-card">
+                  <div class="matrix-icon"><i class="fa-solid fa-camera"></i></div>
+                  <div class="matrix-info">
+                    <h5>Image Quality</h5>
+                    <p>Sun angle & sensor radiometry normalized.</p>
+                  </div>
+                  <div class="matrix-status status-good">Good</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Content 6: AI Explanation (Local LLM) -->
+          <div id="an-tab-content-explanation" class="analysis-tab-body">
+            <div class="llm-explanation-box">
+              <div class="llm-header">
+                <div class="llm-title">
+                  <i class="fa-solid fa-robot text-accent"></i>
+                  <span>AI Explanation (Local LLM)</span>
+                </div>
+                <div class="llm-badge-small">
+                  <span>Offline Local Inference Engine</span>
+                </div>
+              </div>
+
+              <div class="llm-body-text" id="llm-output-narrative">
+                <p>Between April 2022 and April 2024, a new construction is detected near Leh. The change map highlights built-up structures (red) with high confidence. Seasonal variations and cloud effects were minimized using multi-temporal validation.</p>
+              </div>
+
+              <div class="llm-actions">
+                <button class="btn-secondary" id="btn-regenerate-llm">
+                  <i class="fa-solid fa-rotate-right"></i> Regenerate Explanation
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Action Bar for Analysis Page -->
+          <div class="analysis-action-footer">
+            <button class="btn-primary" id="btn-download-report">
+              <i class="fa-solid fa-download"></i> Download Report
+            </button>
+            <button class="btn-secondary" id="btn-add-event-cluster">
+              <i class="fa-solid fa-folder-plus"></i> Add to Event
+            </button>
+            <button class="btn-outline" id="btn-share-offline">
+              <i class="fa-solid fa-share-nodes"></i> Share (Offline)
+            </button>
+          </div>
+
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- SCREEN 4: EVENTS & ALERTS                 -->
+        <!-- ========================================== -->
+        <section id="screen-events" class="screen-view">
+          <div class="section-box">
+            <div class="section-header">
+              <h2><i class="fa-solid fa-layer-group text-accent"></i> Automatic Event Clustering</h2>
+              <span class="badge-tag">HDBSCAN Offline</span>
+            </div>
+            <p class="section-desc">Senani automatically groups isolated detections into structured multi-temporal events.</p>
+
+            <div class="events-grid" id="events-grid-container">
+              <!-- Event Cluster Cards populated via JS -->
+            </div>
+          </div>
+
+          <div class="section-box mt-3">
+            <div class="section-header">
+              <h3><i class="fa-solid fa-wand-magic-sparkles text-warning"></i> Unknown Pattern Discovery</h3>
+              <span class="badge-tag badge-warning">Anomaly Detector</span>
+            </div>
+            <div class="anomaly-card" id="anomaly-card">
+              <div class="anomaly-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+              <div class="anomaly-info">
+                <h4>Unusual Multi-Temporal Pattern in Eastern Sector</h4>
+                <p>Automated spatial clustering identified repetitive surface modifications not matching standard baselines.</p>
+                <div class="anomaly-meta">Location: 33.912° N, 78.411° E | Date: 2024-04-10</div>
+              </div>
+              <button class="btn-primary btn-sm" id="btn-inspect-anomaly">Inspect Event</button>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- SCREEN 5: OFFLINE SYSTEM & DATABASE       -->
+        <!-- ========================================== -->
+        <section id="screen-offline" class="screen-view">
+          <div class="section-box">
+            <div class="section-header">
+              <h2><i class="fa-solid fa-hard-drive text-accent"></i> Offline System & Storage</h2>
+              <span class="badge-tag badge-passed"><i class="fa-solid fa-wifi-slash"></i> Air-Gapped Operation</span>
+            </div>
+
+            <div class="offline-stats-cards">
+              <div class="stat-box">
+                <i class="fa-solid fa-database"></i>
+                <div class="stat-num">FAISS Vector</div>
+                <div class="stat-lbl">12,843 Embeddings Cached</div>
+              </div>
+              <div class="stat-box">
+                <i class="fa-solid fa-microchip"></i>
+                <div class="stat-num">Local LLM</div>
+                <div class="stat-lbl">Llama.cpp / Qwen2.5 Active</div>
+              </div>
+              <div class="stat-box">
+                <i class="fa-solid fa-layer-group"></i>
+                <div class="stat-num">SQLite DB</div>
+                <div class="stat-lbl">Geospatial Audit Log Active</div>
+              </div>
+            </div>
+
+            <!-- Feasibility Comparison Table (PPT Slide 4) -->
+            <div class="section-box mt-3">
+              <h3><i class="fa-solid fa-table-list text-accent"></i> Conventional vs SENANI Feasibility</h3>
+              <table class="meta-table mt-2">
+                <thead>
+                  <tr style="color: var(--text-muted); font-size: 0.7rem; border-bottom: 1px solid var(--border-color);">
+                    <th>Parameter</th>
+                    <th>Conventional</th>
+                    <th>SENANI</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Image Search</td><td>Manual</td><td class="text-accent">Semantic + Indexed</td></tr>
+                  <tr><td>Change Analysis</td><td>Analyst-intensive</td><td class="text-accent">AI-assisted</td></tr>
+                  <tr><td>Large Monitoring</td><td>Resource-intensive</td><td class="text-accent">Tile-based</td></tr>
+                  <tr><td>Assessment</td><td>Manual</td><td class="text-accent">Automated</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="offline-controls-box mt-3">
+              <h3>Offline Data Bundle Actions</h3>
+              <p>Export or import self-contained satellite analysis packages (.senani) for transfer between air-gapped systems.</p>
+              
+              <div class="action-buttons-group">
+                <button class="btn-primary" id="btn-export-bundle">
+                  <i class="fa-solid fa-file-export"></i> Export Complete Offline Bundle (.senani)
+                </button>
+                <button class="btn-secondary" id="btn-import-bundle">
+                  <i class="fa-solid fa-file-import"></i> Import Satellite Data Package
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Bottom Application Navigation Bar -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-screen="dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-screen="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Search</span>
+        </button>
+
+        <button class="nav-item" data-screen="analysis">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Analysis</span>
+        </button>
+
+        <button class="nav-item" data-screen="events">
+          <i class="fa-solid fa-bell"></i>
+          <span class="nav-badge">23</span>
+          <span>Alerts</span>
+        </button>
+
+        <button class="nav-item" data-screen="offline">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>System</span>
+        </button>
+      </nav>
+
+    </div> <!-- End #mobile-viewport -->
+  </div> <!-- End #app-wrapper -->
+
+  <!-- Toast Notification Overlay -->
+  <div id="toast-notification" class="toast hidden">
+    <i class="toast-icon fa-solid fa-circle-info"></i>
+    <span class="toast-message">Notification message</span>
+  </div>
+
+  <!-- Leaflet JS for Maps -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  
+  <!-- Main Application Code -->
+  <script src="app.js"></script>
+</body>
+</html>
