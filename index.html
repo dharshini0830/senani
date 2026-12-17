@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0F172A">
-  <meta name="description" content="Senani - Fully Offline Real-Time AI Satellite Image Analysis Platform (SIH 2026 - PS 26227).">
-  <title>Senani - Offline AI Satellite Analysis (SIH 2026)</title>
+  <meta name="description" content="Senani - Offline & API-Enabled Indian Geospatial Satellite Analysis Platform (SIH 2026 - PS 26227).">
+  <title>Senani - Indian Geospatial & 5-Year Satellite AI (SIH 2026)</title>
 
   <!-- PWA Manifest -->
   <link rel="manifest" href="manifest.json">
@@ -56,18 +56,18 @@
           </div>
           <div class="brand-text">
             <h1>SENANI</h1>
-            <span class="sub-text">Space Tech • Offline AI</span>
+            <span class="sub-text">India GeoAI • 5-Yr Tiles</span>
           </div>
         </div>
         
         <div class="header-status">
-          <div class="status-badge online-indicator" title="Fully Offline AI Engine Active">
+          <button class="api-pill-btn" id="open-api-modal-btn" title="Configure Indian Map & Geocoding API Keys">
+            <i class="fa-solid fa-key"></i>
+            <span id="header-api-status">Map APIs</span>
+          </button>
+          <div class="status-badge online-indicator" id="network-mode-badge" title="Offline-Capable AI Engine Active">
             <span class="status-dot"></span>
-            <span class="status-text">100% OFFLINE</span>
-          </div>
-          <div class="llm-badge" title="Local LLM Engine loaded in device RAM">
-            <i class="fa-solid fa-microchip"></i>
-            <span>Local AI Ready</span>
+            <span class="status-text" id="network-mode-text">OFFLINE READY</span>
           </div>
         </div>
       </header>
@@ -83,10 +83,22 @@
           <div class="welcome-card">
             <div class="welcome-text">
               <h2>Welcome, Analyst</h2>
-              <p>Offline Semantic Retrieval & Multi-Temporal Change Intelligence (SIH 26227).</p>
+              <p>Indian geospatial states, districts, streets & 5-year multi-temporal satellite intelligence.</p>
             </div>
             <div class="quick-action-pill" id="dashboard-scan-btn">
-              <i class="fa-solid fa-radar"></i> Live Scan
+              <i class="fa-solid fa-comments"></i> Ask AI Bot
+            </div>
+          </div>
+
+          <!-- Sudden Terrorist Hotspot Immediate Attention Banner -->
+          <div class="hotspot-immediate-banner" id="dashboard-hotspot-banner">
+            <div class="banner-hdr">
+              <span class="banner-pulse-dot"></span>
+              <strong>IMMEDIATE ATTENTION: Sudden Hotspot Changes Monitored</strong>
+              <button class="banner-link-btn" id="btn-banner-open-alerts">View All</button>
+            </div>
+            <div id="dashboard-sudden-hotspot-list" class="banner-items-list">
+              <!-- Populated dynamically from INDIA_PLACES_DB -->
             </div>
           </div>
 
@@ -109,7 +121,7 @@
                 <i class="fa-solid fa-database metric-icon"></i>
               </div>
               <div class="metric-value" id="stat-data-indexed">12,843</div>
-              <div class="metric-sub">Sentinel-2 & SAR Tiles</div>
+              <div class="metric-sub">2022–2026 Indian Tiles</div>
             </div>
 
             <div class="metric-card">
@@ -123,11 +135,11 @@
 
             <div class="metric-card">
               <div class="metric-header">
-                <span class="metric-title">Alerts</span>
+                <span class="metric-title">Hotspot Alerts</span>
                 <i class="fa-solid fa-shield-halved metric-icon text-warning"></i>
               </div>
-              <div class="metric-value text-warning">23</div>
-              <div class="metric-sub">High Priority</div>
+              <div class="metric-value text-warning" id="stat-hotspot-alerts">23</div>
+              <div class="metric-sub">Immediate Attention</div>
             </div>
 
             <div class="metric-card">
@@ -149,12 +161,12 @@
             <div class="pipeline-steps-grid">
               <div class="pipe-step">
                 <div class="pipe-num">1</div>
-                <div class="pipe-txt"><strong>Retrieve</strong><br>Semantic Search</div>
+                <div class="pipe-txt"><strong>Retrieve</strong><br>Semantic + Near</div>
               </div>
               <div class="pipe-arrow"><i class="fa-solid fa-chevron-right"></i></div>
               <div class="pipe-step">
                 <div class="pipe-num">2</div>
-                <div class="pipe-txt"><strong>Analyse</strong><br>Multi-Temporal</div>
+                <div class="pipe-txt"><strong>Analyse</strong><br>5-Yr Tile Grid</div>
               </div>
               <div class="pipe-arrow"><i class="fa-solid fa-chevron-right"></i></div>
               <div class="pipe-step">
@@ -164,7 +176,7 @@
               <div class="pipe-arrow"><i class="fa-solid fa-chevron-right"></i></div>
               <div class="pipe-step">
                 <div class="pipe-num">4</div>
-                <div class="pipe-txt"><strong>Prioritize</strong><br>Evidence Scoring</div>
+                <div class="pipe-txt"><strong>Alert</strong><br>Hotspot Priority</div>
               </div>
             </div>
           </div>
@@ -172,30 +184,43 @@
           <!-- Content Grid: Detections & Hotspots Map -->
           <div class="dashboard-content-split mt-3">
             
+            <!-- Hotspots Indian Geospatial Map Section -->
+            <div class="section-box hotspots-box">
+              <div class="section-header">
+                <h3>India Geospatial & Hotspot Map</h3>
+                <span class="badge-tag"><i class="fa-solid fa-location-crosshairs"></i> States • Districts • Streets</span>
+              </div>
+
+              <!-- Map Layer & Boundary Controls -->
+              <div class="map-layer-toolbar">
+                <button class="layer-chip active" data-layer="hybrid">Hybrid</button>
+                <button class="layer-chip" data-layer="streets">Streets</button>
+                <button class="layer-chip" data-layer="landscape">Landscape</button>
+                <button class="layer-chip" data-layer="satellite">Satellite</button>
+                <button class="layer-chip" data-layer="offline">Offline Grid</button>
+                <button class="layer-chip toggle-on" id="toggle-india-boundaries-btn" title="Toggle Indian States & Districts Boundaries">
+                  <i class="fa-solid fa-draw-polygon"></i> States/Districts
+                </button>
+              </div>
+              
+              <div class="map-container-wrapper mt-2">
+                <div id="hotspot-map" class="interactive-map" style="height: 260px;"></div>
+                <div class="map-legend-overlay">
+                  <span class="legend-dot red"></span> Critical Hotspot &nbsp;
+                  <span class="legend-dot green"></span> Landmark / Similar Place
+                </div>
+              </div>
+            </div>
+
             <!-- Recent Detections Section -->
             <div class="section-box recent-detections-box">
               <div class="section-header">
-                <h3>Recent Detections</h3>
+                <h3>Recent Detections & Landmarks</h3>
                 <a href="#" class="view-all-link" id="view-all-detections">View All</a>
               </div>
               
               <div class="detection-list" id="recent-detections-container">
                 <!-- Dynamically populated via JS -->
-              </div>
-            </div>
-
-            <!-- Hotspots Army Regions Map Section -->
-            <div class="section-box hotspots-box">
-              <div class="section-header">
-                <h3>Hotspots (Important Army & Ops Regions)</h3>
-                <span class="badge-tag"><i class="fa-solid fa-location-crosshairs"></i> Border Watch</span>
-              </div>
-              
-              <div class="map-container-wrapper">
-                <div id="hotspot-map" class="interactive-map"></div>
-                <div class="map-legend-overlay">
-                  <span class="legend-dot red"></span> Hotspots indicate key military & evacuation sectors monitored for changes
-                </div>
               </div>
             </div>
 
@@ -205,7 +230,7 @@
 
 
         <!-- ========================================== -->
-        <!-- SCREEN 2: SEMANTIC SEARCH & SCANNER       -->
+        <!-- SCREEN 2: SEMANTIC SEARCH & SIMILAR PLACE -->
         <!-- ========================================== -->
         <section id="screen-search" class="screen-view">
           
@@ -213,10 +238,10 @@
             <!-- Search Mode Tabs (Multi-modal from PPT Slide 3) -->
             <div class="segmented-control">
               <button class="segment-btn active" id="tab-search-text">
-                <i class="fa-solid fa-font"></i> Natural Language
+                <i class="fa-solid fa-font"></i> Place / Feature
               </button>
               <button class="segment-btn" id="tab-search-image">
-                <i class="fa-solid fa-radar"></i> Live Image Scanner
+                <i class="fa-solid fa-radar"></i> Image Scanner
               </button>
               <button class="segment-btn" id="tab-search-video">
                 <i class="fa-solid fa-film"></i> Video Chunking
@@ -227,15 +252,15 @@
             <div id="search-input-text-group" class="search-input-wrapper">
               <div class="input-with-icon">
                 <i class="fa-solid fa-magnifying-glass search-field-icon"></i>
-                <input type="text" id="semantic-search-input" placeholder="Search places, changes, objects... (e.g., construction near border, flood extent)..." value="new construction near border">
+                <input type="text" id="semantic-search-input" placeholder="e.g., red house in Srinagar, tents near Kupwara, road in Leh..." value="red house in Srinagar">
                 <button class="btn-clear" id="clear-search-btn"><i class="fa-solid fa-xmark"></i></button>
               </div>
               <div class="search-actions-bar">
                 <button class="btn-primary" id="execute-search-btn">
-                  <i class="fa-solid fa-magnifying-glass"></i> Search
+                  <i class="fa-solid fa-magnifying-glass"></i> Search & Find Similar
                 </button>
                 <button class="btn-secondary" id="toggle-filters-btn">
-                  <i class="fa-solid fa-filter"></i> Filters
+                  <i class="fa-solid fa-filter"></i> India Filters
                 </button>
               </div>
             </div>
@@ -282,46 +307,57 @@
               </div>
             </div>
 
-            <!-- Vector Database Metadata Badge (PPT Slide 3) -->
+            <!-- Vector Database Metadata Badge -->
             <div class="vectordb-meta-bar mt-2">
               <i class="fa-solid fa-microchip text-accent"></i>
-              <span>Vector Engine: <strong>Chroma / Milvus (HNSW SIM-Standard)</strong></span>
+              <span>Engine: <strong>India Geo-Gazetteer + Vector DB</strong> (<span id="search-api-provider-label">OSM / Esri + Offline</span>)</span>
             </div>
 
-            <!-- Expandable Search Filters Panel -->
+            <!-- Expandable Indian States/Districts Search Filters Panel -->
             <div class="filters-panel hidden" id="filters-panel">
               <div class="filter-row">
                 <div class="filter-group">
-                  <label>Area / Sector</label>
+                  <label>Indian State / UT & District</label>
                   <select id="filter-area">
-                    <option value="All India">All India</option>
-                    <option value="Leh, Ladakh">Leh, Ladakh</option>
-                    <option value="Tawang, Arunachal Pradesh">Tawang, Arunachal Pradesh</option>
-                    <option value="Chennai, Tamil Nadu">Chennai, Tamil Nadu</option>
-                    <option value="Eastern Ladakh">Eastern Ladakh</option>
-                    <option value="Jammu, J&K">Jammu, J&K</option>
+                    <option value="All India">All India (All States & Districts)</option>
+                    <option value="Srinagar">Jammu & Kashmir — Srinagar District</option>
+                    <option value="Kupwara">Jammu & Kashmir — Kupwara (Hotspot)</option>
+                    <option value="Pulwama">Jammu & Kashmir — Pulwama (Hotspot)</option>
+                    <option value="Rajouri">Jammu & Kashmir — Rajouri (Hotspot)</option>
+                    <option value="Baramulla">Jammu & Kashmir — Uri / Baramulla</option>
+                    <option value="Ganderbal">Jammu & Kashmir — Ganderbal</option>
+                    <option value="Leh">Ladakh — Leh District</option>
+                    <option value="Tawang">Arunachal Pradesh — Tawang</option>
+                    <option value="Chennai">Tamil Nadu — Chennai District</option>
+                    <option value="Thrissur">Kerala — Thrissur Basin</option>
+                    <option value="New Delhi">Delhi — New Delhi Cantt</option>
                   </select>
                 </div>
 
                 <div class="filter-group">
-                  <label>Date Range</label>
+                  <label>5-Year Observation Window</label>
                   <div class="date-inputs">
                     <input type="date" id="filter-date-from" value="2022-01-01">
                     <span>to</span>
-                    <input type="date" id="filter-date-to" value="2025-12-31">
+                    <input type="date" id="filter-date-to" value="2026-12-31">
                   </div>
                 </div>
 
                 <div class="filter-group">
                   <label>Dataset Source</label>
                   <select id="filter-dataset">
-                    <option value="Sentinel-2">Sentinel-2 Multispectral</option>
+                    <option value="Sentinel-2">Sentinel-2 Multispectral (10m)</option>
                     <option value="SAR">SAR (Synthetic Aperture Radar)</option>
-                    <option value="High-Res Optical">High-Res Optical</option>
+                    <option value="High-Res Optical">High-Res Optical / Mapbox / Google</option>
                   </select>
                 </div>
               </div>
             </div>
+          </div>
+
+          <!-- Nearest Similar Place Highlight Card -->
+          <div id="nearest-similar-banner" class="nearest-similar-card hidden">
+            <!-- Dynamically populated when a search finds a nearby similar location -->
           </div>
 
           <!-- Search Results Layout: List + Map + Evidence Drawer -->
@@ -330,7 +366,7 @@
             <!-- Left Side: Results List -->
             <div class="results-list-column">
               <div class="results-meta-header">
-                <h3>Results (<span id="results-count">5</span>)</h3>
+                <h3>Matched Places (<span id="results-count">5</span>)</h3>
                 <div class="sort-selector">
                   <label>Sort by:</label>
                   <select id="results-sort">
@@ -348,6 +384,12 @@
 
             <!-- Right Side: Interactive Search Map & Evidence Inspector -->
             <div class="results-detail-column">
+              <div class="map-layer-toolbar mb-1">
+                <button class="layer-chip active" data-layer="hybrid">Hybrid</button>
+                <button class="layer-chip" data-layer="streets">Streets</button>
+                <button class="layer-chip" data-layer="landscape">Landscape</button>
+                <button class="layer-chip" data-layer="satellite">Satellite</button>
+              </div>
               <div class="search-map-wrapper">
                 <div id="search-results-map" class="interactive-map"></div>
               </div>
@@ -382,7 +424,7 @@
 
                   <div class="evidence-item">
                     <div class="evidence-label">
-                      <span>Metadata Match</span>
+                      <span>Metadata & Street Match</span>
                       <strong id="ev-metadata">0.90</strong>
                     </div>
                     <div class="progress-bar-bg"><div class="progress-fill" id="ev-metadata-bar" style="width: 90%"></div></div>
@@ -390,7 +432,7 @@
 
                   <div class="evidence-item">
                     <div class="evidence-label">
-                      <span>Temporal Relevance</span>
+                      <span>5-Year Temporal Relevance</span>
                       <strong id="ev-temporal">0.87</strong>
                     </div>
                     <div class="progress-bar-bg"><div class="progress-fill" id="ev-temporal-bar" style="width: 87%"></div></div>
@@ -399,7 +441,7 @@
 
                 <div class="card-actions-row">
                   <button class="btn-primary flex-1" id="btn-view-details-action">
-                    <i class="fa-solid fa-chart-line"></i> View Analysis Details
+                    <i class="fa-solid fa-chart-line"></i> Open 5-Year Analysis
                   </button>
                   <button class="btn-outline" id="btn-add-compare-action">
                     <i class="fa-solid fa-code-compare"></i> Add to Compare
@@ -414,7 +456,65 @@
 
 
         <!-- ========================================== -->
-        <!-- SCREEN 3: MULTI-TEMPORAL CHANGE ANALYSIS   -->
+        <!-- SCREEN 3: AI GEOSPATIAL CHATBOT (NEW!)     -->
+        <!-- ========================================== -->
+        <section id="screen-chatbot" class="screen-view chatbot-screen-layout">
+          
+          <!-- Location Context Strip -->
+          <div class="chatbot-loc-bar">
+            <div class="loc-bar-info">
+              <i class="fa-solid fa-location-crosshairs text-accent"></i>
+              <span id="chatbot-active-loc-label">Srinagar, J&K (34.084°N, 74.797°E)</span>
+            </div>
+            <div class="loc-bar-controls">
+              <select id="chatbot-ref-location" title="Select Indian Reference Location">
+                <option value="srinagar">Srinagar, J&K</option>
+                <option value="kupwara">Kupwara, J&K</option>
+                <option value="leh">Leh, Ladakh</option>
+                <option value="tawang">Tawang, AP</option>
+                <option value="chennai">Chennai, TN</option>
+                <option value="delhi">New Delhi</option>
+              </select>
+              <button class="btn-gps-mini" id="chatbot-gps-btn" title="Use Live GPS Location">
+                <i class="fa-solid fa-crosshairs"></i> GPS
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Suggested Prompts -->
+          <div class="chat-prompts-scroller">
+            <button class="chat-prompt-chip" data-prompt="Detect tents near me and give me the last 5 years satellite images to see when they started to move into this place">
+              ⛺ Detect tents near me (5-Yr)
+            </button>
+            <button class="chat-prompt-chip" data-prompt="Find a similar place near a red house in Srinagar">
+              🏠 Red house in Srinagar + Similar
+            </button>
+            <button class="chat-prompt-chip" data-prompt="Check recent sudden changes in terrorist hotspot regions needing immediate attention">
+              🚨 Terrorist Hotspot Sudden Alerts
+            </button>
+            <button class="chat-prompt-chip" data-prompt="Show last 5 years tile by tile changes in Kupwara Lolab Valley">
+              🛰️ Kupwara 5-Yr Tiles
+            </button>
+          </div>
+
+          <!-- Scrollable Chat Messages Feed -->
+          <div class="chatbot-messages-feed" id="chatbot-messages-feed">
+            <!-- Dynamically populated by chatbot.js -->
+          </div>
+
+          <!-- Chat Input Bar -->
+          <div class="chatbot-input-bar">
+            <input type="text" id="chatbot-input" placeholder="Ask about tents near me, red house in Srinagar, 5-yr tiles, hotspots...">
+            <button class="btn-primary btn-send-chat" id="chatbot-send-btn">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- SCREEN 4: MULTI-TEMPORAL CHANGE ANALYSIS   -->
         <!-- ========================================== -->
         <section id="screen-analysis" class="screen-view">
           
@@ -454,14 +554,17 @@
 
           <!-- USPs Banner (PPT Slide 2) -->
           <div class="usps-banner-bar">
-            <span class="usp-badge"><i class="fa-solid fa-star text-warning"></i> <strong>USP: Earliest Reliable Change:</strong> <span id="usp-earliest-date">21 Jan 2024 (Confirmed)</span></span>
-            <span class="usp-badge"><i class="fa-solid fa-shield-check text-accent"></i> <strong>Evidence Gating:</strong> Passed (4 Epochs)</span>
+            <span class="usp-badge"><i class="fa-solid fa-star text-warning"></i> <strong>Earliest Reliable Change:</strong> <span id="usp-earliest-date">21 Jan 2024 (Confirmed)</span></span>
+            <span class="usp-badge"><i class="fa-solid fa-shield-check text-accent"></i> <strong>Evidence Gating:</strong> Passed (5-Year Tiles)</span>
           </div>
 
           <!-- Secondary Tab Navigation for Analysis -->
           <div class="analysis-tabs mt-2">
             <button class="an-tab active" data-tab="timeline">
               <i class="fa-solid fa-clock-rotate-left"></i> Timeline & Bands
+            </button>
+            <button class="an-tab" data-tab="fiveyear">
+              <i class="fa-solid fa-table-cells"></i> 5-Yr Tile-by-Tile
             </button>
             <button class="an-tab" data-tab="changemap">
               <i class="fa-solid fa-map"></i> Change Map
@@ -470,7 +573,7 @@
               <i class="fa-solid fa-circle-question"></i> Why SENANI Detected
             </button>
             <button class="an-tab" data-tab="customscan">
-              <i class="fa-solid fa-sliders"></i> Custom Image Detector
+              <i class="fa-solid fa-sliders"></i> Custom Detector
             </button>
             <button class="an-tab" data-tab="evidence">
               <i class="fa-solid fa-microscope"></i> Validation
@@ -526,11 +629,18 @@
             </div>
           </div>
 
-          <!-- Tab Content 2: Change Map Heatmap -->
+          <!-- Tab Content 2: 5-Year Tile-by-Tile Inspector (2022-2026) -->
+          <div id="an-tab-content-fiveyear" class="analysis-tab-body">
+            <div class="section-box" id="analysis-fiveyear-container">
+              <!-- Populated dynamically by loadFiveYearAnalysisTab() -->
+            </div>
+          </div>
+
+          <!-- Tab Content 3: Change Map Heatmap -->
           <div id="an-tab-content-changemap" class="analysis-tab-body">
             <div class="change-map-section">
               <div class="change-map-header">
-                <h4>Change Map Overlay (<span id="changemap-years">2022 → 2024</span>)</h4>
+                <h4>Change Map Overlay (<span id="changemap-years">2022 → 2026</span>)</h4>
                 <div class="opacity-slider-group">
                   <label>Heatmap Opacity:</label>
                   <input type="range" id="heatmap-opacity" min="0" max="100" value="70">
@@ -543,7 +653,7 @@
 
               <!-- Color Legend -->
               <div class="map-color-legend">
-                <div class="legend-item"><span class="legend-box red"></span> New Construction</div>
+                <div class="legend-item"><span class="legend-box red"></span> New Construction / Tents</div>
                 <div class="legend-item"><span class="legend-box dark"></span> No Change</div>
                 <div class="legend-item"><span class="legend-box yellow"></span> Vegetation Loss</div>
                 <div class="legend-item"><span class="legend-box blue"></span> Water Body</div>
@@ -551,7 +661,7 @@
             </div>
           </div>
 
-          <!-- Tab Content 3: "Why SENANI Detected This" (PPT Slide 6 Prototype) -->
+          <!-- Tab Content 4: "Why SENANI Detected This" (PPT Slide 6 Prototype) -->
           <div id="an-tab-content-why-detected" class="analysis-tab-body">
             <div class="section-box">
               <div class="section-header">
@@ -600,7 +710,7 @@
             </div>
           </div>
 
-          <!-- Tab Content 4: Custom Image Pair Real-Time Change Detector -->
+          <!-- Tab Content 5: Custom Image Pair Real-Time Change Detector -->
           <div id="an-tab-content-customscan" class="analysis-tab-body">
             <div class="section-box">
               <div class="section-header">
@@ -638,7 +748,7 @@
             </div>
           </div>
 
-          <!-- Tab Content 5: Evidence & False Alarm Check -->
+          <!-- Tab Content 6: Evidence & False Alarm Check -->
           <div id="an-tab-content-evidence" class="analysis-tab-body">
             <div class="false-alarm-box">
               <div class="section-header">
@@ -686,7 +796,7 @@
             </div>
           </div>
 
-          <!-- Tab Content 6: AI Explanation (Local LLM) -->
+          <!-- Tab Content 7: AI Explanation (Local LLM) -->
           <div id="an-tab-content-explanation" class="analysis-tab-body">
             <div class="llm-explanation-box">
               <div class="llm-header">
@@ -728,47 +838,76 @@
 
 
         <!-- ========================================== -->
-        <!-- SCREEN 4: EVENTS & ALERTS                 -->
+        <!-- SCREEN 5: HOTSPOT ALERTS & CLUSTERING      -->
         <!-- ========================================== -->
         <section id="screen-events" class="screen-view">
           <div class="section-box">
             <div class="section-header">
-              <h2><i class="fa-solid fa-layer-group text-accent"></i> Automatic Event Clustering</h2>
-              <span class="badge-tag">HDBSCAN Offline</span>
+              <h2><i class="fa-solid fa-triangle-exclamation text-danger"></i> Terrorist Hotspot Sudden Change Monitor</h2>
+              <span class="badge-tag badge-warning">Immediate Attention</span>
             </div>
-            <p class="section-desc">Senani automatically groups isolated detections into structured multi-temporal events.</p>
+            <p class="section-desc">Continuous multi-temporal surveillance across Kupwara, Pulwama, Rajouri, Uri, and Ladakh border sectors.</p>
 
-            <div class="events-grid" id="events-grid-container">
-              <!-- Event Cluster Cards populated via JS -->
+            <div id="hotspot-alerts-feed" class="events-grid">
+              <!-- Populated dynamically with sudden hotspot alerts -->
             </div>
           </div>
 
           <div class="section-box mt-3">
             <div class="section-header">
-              <h3><i class="fa-solid fa-wand-magic-sparkles text-warning"></i> Unknown Pattern Discovery</h3>
-              <span class="badge-tag badge-warning">Anomaly Detector</span>
+              <h3><i class="fa-solid fa-layer-group text-accent"></i> Automatic Event Clustering</h3>
+              <span class="badge-tag">HDBSCAN Offline</span>
             </div>
-            <div class="anomaly-card" id="anomaly-card">
-              <div class="anomaly-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-              <div class="anomaly-info">
-                <h4>Unusual Multi-Temporal Pattern in Eastern Sector</h4>
-                <p>Automated spatial clustering identified repetitive surface modifications not matching standard baselines.</p>
-                <div class="anomaly-meta">Location: 33.912° N, 78.411° E | Date: 2024-04-10</div>
-              </div>
-              <button class="btn-primary btn-sm" id="btn-inspect-anomaly">Inspect Event</button>
+            <div class="events-grid" id="events-grid-container">
+              <!-- Event Cluster Cards populated via JS -->
             </div>
           </div>
         </section>
 
 
         <!-- ========================================== -->
-        <!-- SCREEN 5: OFFLINE SYSTEM & DATABASE       -->
+        <!-- SCREEN 6: OFFLINE SYSTEM & API KEYS        -->
         <!-- ========================================== -->
         <section id="screen-offline" class="screen-view">
           <div class="section-box">
             <div class="section-header">
-              <h2><i class="fa-solid fa-hard-drive text-accent"></i> Offline System & Storage</h2>
-              <span class="badge-tag badge-passed"><i class="fa-solid fa-wifi-slash"></i> Air-Gapped Operation</span>
+              <h2><i class="fa-solid fa-key text-accent"></i> Indian Map & Satellite API Keys</h2>
+              <span class="badge-tag badge-passed" id="sys-api-status-tag">Active</span>
+            </div>
+            <p class="section-desc">Enter your API keys for Mappls (MapmyIndia), Mapbox, Google Maps, or Sentinel Hub to unlock live Indian streets, landscapes, states, and districts. Keys are stored only in your browser's local storage. Works seamlessly offline with built-in vector fallback.</p>
+
+            <div class="api-keys-form mt-2">
+              <div class="filter-group">
+                <label>Mappls (MapmyIndia) API Key / Token (Indian Streets & Districts)</label>
+                <input type="password" id="sys-key-mappls" placeholder="Enter Mappls REST/Map key...">
+              </div>
+              <div class="filter-group">
+                <label>Mapbox Access Token (Satellite, Outdoors Landscape, Hybrid)</label>
+                <input type="password" id="sys-key-mapbox" placeholder="pk.eyJ1...">
+              </div>
+              <div class="filter-group">
+                <label>Google Maps API Key (Satellite / Hybrid / Geocoding)</label>
+                <input type="password" id="sys-key-google" placeholder="AIzaSy...">
+              </div>
+              <div class="filter-group">
+                <label>Sentinel Hub / ISRO Bhuvan Token (Optional)</label>
+                <input type="password" id="sys-key-sentinel" placeholder="Optional Sentinel/Bhuvan token...">
+              </div>
+              <div class="card-actions-row mt-2">
+                <button class="btn-primary flex-1" id="btn-save-api-keys-sys">
+                  <i class="fa-solid fa-floppy-disk"></i> Save & Apply Map APIs
+                </button>
+                <button class="btn-outline" id="btn-clear-api-keys-sys">
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-box mt-3">
+            <div class="section-header">
+              <h3><i class="fa-solid fa-hard-drive text-accent"></i> Offline System & Storage</h3>
+              <span class="badge-tag badge-passed"><i class="fa-solid fa-wifi-slash"></i> Air-Gapped Ready</span>
             </div>
 
             <div class="offline-stats-cards">
@@ -801,10 +940,10 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>Image Search</td><td>Manual</td><td class="text-accent">Semantic + Indexed</td></tr>
-                  <tr><td>Change Analysis</td><td>Analyst-intensive</td><td class="text-accent">AI-assisted</td></tr>
-                  <tr><td>Large Monitoring</td><td>Resource-intensive</td><td class="text-accent">Tile-based</td></tr>
-                  <tr><td>Assessment</td><td>Manual</td><td class="text-accent">Automated</td></tr>
+                  <tr><td>Image Search</td><td>Manual</td><td class="text-accent">Semantic + Nearest Match</td></tr>
+                  <tr><td>Change Analysis</td><td>Analyst-intensive</td><td class="text-accent">5-Yr Tile-by-Tile AI</td></tr>
+                  <tr><td>Large Monitoring</td><td>Resource-intensive</td><td class="text-accent">Tile-based + Hotspots</td></tr>
+                  <tr><td>Assessment</td><td>Manual</td><td class="text-accent">Chatbot + Automated</td></tr>
                 </tbody>
               </table>
             </div>
@@ -839,25 +978,63 @@
           <span>Search</span>
         </button>
 
+        <button class="nav-item" data-screen="chatbot">
+          <i class="fa-solid fa-comments"></i>
+          <span>AI Bot</span>
+        </button>
+
         <button class="nav-item" data-screen="analysis">
           <i class="fa-solid fa-clock-rotate-left"></i>
-          <span>Analysis</span>
+          <span>5-Yr Tiles</span>
         </button>
 
         <button class="nav-item" data-screen="events">
           <i class="fa-solid fa-bell"></i>
-          <span class="nav-badge">23</span>
-          <span>Alerts</span>
+          <span class="nav-badge" id="nav-alerts-badge">4</span>
+          <span>Hotspots</span>
         </button>
 
         <button class="nav-item" data-screen="offline">
-          <i class="fa-solid fa-shield-halved"></i>
-          <span>System</span>
+          <i class="fa-solid fa-sliders"></i>
+          <span>APIs</span>
         </button>
       </nav>
 
     </div> <!-- End #mobile-viewport -->
   </div> <!-- End #app-wrapper -->
+
+  <!-- API Keys Quick Configuration Modal -->
+  <div id="api-keys-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <h3><i class="fa-solid fa-key text-accent"></i> Indian Map & Geospatial API Keys</h3>
+        <button class="icon-btn" id="close-api-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="modal-desc">Connect Mappls (MapmyIndia), Mapbox, or Google Maps API keys for Indian states, districts, streets & landscape tiles. Leaves offline fallback active when keys are empty.</p>
+      <div class="api-keys-form">
+        <div class="filter-group">
+          <label>Mappls (MapmyIndia) Key</label>
+          <input type="password" id="modal-key-mappls" placeholder="Enter Mappls key...">
+        </div>
+        <div class="filter-group">
+          <label>Mapbox Access Token</label>
+          <input type="password" id="modal-key-mapbox" placeholder="pk.eyJ1...">
+        </div>
+        <div class="filter-group">
+          <label>Google Maps API Key</label>
+          <input type="password" id="modal-key-google" placeholder="AIzaSy...">
+        </div>
+        <div class="filter-group">
+          <label>Sentinel / Bhuvan Token (Optional)</label>
+          <input type="password" id="modal-key-sentinel" placeholder="Optional token...">
+        </div>
+      </div>
+      <div class="card-actions-row mt-3">
+        <button class="btn-primary flex-1" id="btn-save-api-keys-modal"><i class="fa-solid fa-check"></i> Save & Reload Map</button>
+        <button class="btn-outline" id="btn-close-api-modal-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Notification Overlay -->
   <div id="toast-notification" class="toast hidden">
@@ -868,7 +1045,18 @@
   <!-- Leaflet JS for Maps -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   
-  <!-- Main Application Code -->
+  <!-- Geospatial, API Config, 5-Year Tile Engine, Chatbot & Main App -->
+  <script src="api-config.js"></script>
+  <script src="india-geodata.js"></script>
+  <script src="tile-analyzer.js"></script>
+  <script src="chatbot.js"></script>
   <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

@@ -2,11 +2,15 @@
    SENANI - SERVICE WORKER FOR 100% OFFLINE AIR-GAPPED CAPABILITY
    ========================================================================== */
 
-const CACHE_NAME = 'senani-v2-offline';
+const CACHE_NAME = 'senani-v3-offline';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './styles.css',
+  './api-config.js',
+  './india-geodata.js',
+  './tile-analyzer.js',
+  './chatbot.js',
   './app.js',
   './manifest.json',
   './assets/leh_2023.jpg',
@@ -48,7 +52,7 @@ self.addEventListener('fetch', (event) => {
         return cachedResponse;
       }
       return fetch(event.request).catch(() => {
-        if (event.request.headers.get('accept').includes('text/html')) {
+        if (event.request.headers.get('accept')?.includes('text/html')) {
           return caches.match('./index.html');
         }
       });
